@@ -55,3 +55,32 @@
 SELECT * from Salesmans;
 SELECT * from Customers;
 SELECT * from Orders;
+
+SELECT Customers.name,Salesmans.name as "Salesman name"
+from Customers
+join Salesmans on Customers.city = Salesmans.city;
+
+
+SELECT Customers.name, Salesmans.name as "Salesman name"
+from Customers
+join Salesmans on Customers.Salesman_id = Salesmans.Salesman_id;
+
+SELECT Orders.ord_no, Customers.name as "Customer name" ,Salesmans.name as "Salesman name", Salesmans.city as "S_city", Customers.city as "C_city"
+from Orders
+join Customers on Orders.customer_id = Customers.Customer_id
+join Salesmans on Orders.Salesman_id = Salesmans.Salesman_id
+where Customers.city <> Salesmans.city;
+
+SELECT Orders.ord_no, Customers.name as "Customer name"
+from Orders
+join Customers on Customers.Customer_id = Orders.customer_id;
+
+SELECT Customers.name as "Customer name", Salesmans.name as "Salesman name",Salesmans.commition
+from Customers
+join Salesmans on Customers.Salesman_id = Salesmans.Salesman_id
+WHERE Salesmans.commition BETWEEN 0.12 and 0.15;
+
+SELECT Orders.ord_no,Orders.ord_date, Customers.name as "Customer name"
+from Orders
+join Customers on Orders.customer_id = Customers.Customer_id
+WHERE Orders.ord_date = '2012-09-10'; 
